@@ -1,0 +1,927 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Job Reports - Documentação Técnica Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f2f5 0%, #e2e8f0 100%);
+            color: #1a202c;
+            line-height: 1.6;
+        }
+
+        /* Header Hero */
+        .hero {
+            background: linear-gradient(135deg, #0a2a3e 0%, #1b4f72 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: rgba(255,255,255,0.05);
+            transform: rotate(35deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: #1a2a3a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+        }
+
+        .nav-link {
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: 500;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: #2d4a6e;
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Cards and Sections */
+        .section {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f2b3d 100%);
+            color: white;
+            padding: 1.2rem 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header i {
+            font-size: 1.5rem;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            padding: 1.8rem;
+            border-top: none;
+            display: block;
+        }
+
+        .section.collapsed .section-content {
+            display: none;
+        }
+
+        /* Code Blocks - MELHOR CONTRASTE */
+        .code-block {
+            background: #0d1c2a;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 1px solid #2d4a6e;
+        }
+
+        .code-header {
+            background: #1e3a5f;
+            padding: 0.6rem 1rem;
+            color: #b8e1fc;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d5a7a;
+        }
+
+        .code-header span {
+            color: #e0f0ff;
+        }
+
+        .code-header button {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #e0f0ff;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .code-header button:hover {
+            background: #2d5a7a;
+            color: white;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e8f4ff;
+            background: #0d1c2a;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+
+        /* Estrutura de Diretórios - Tree View com melhor contraste */
+        .directory-tree {
+            background: #0d1c2a;
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #e8f4ff;
+            margin: 1rem 0;
+            border: 1px solid #2d4a6e;
+            overflow-x: auto;
+        }
+
+        .directory-tree .folder {
+            color: #f0b27a;
+            font-weight: 600;
+        }
+
+        .directory-tree .file {
+            color: #a8d8ff;
+        }
+
+        .directory-tree .comment {
+            color: #7cb5a0;
+            font-style: italic;
+        }
+
+        .directory-tree i {
+            margin-right: 6px;
+            width: 20px;
+        }
+
+        /* Info Grids */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .info-card {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 1.2rem;
+            border-left: 4px solid #1e3a5f;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .info-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #2d4a6e;
+            color: #e0f0ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-family: monospace;
+            margin: 0.2rem;
+        }
+
+        /* Architecture Diagram */
+        .architecture {
+            background: #1e2a3a;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .arch-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .arch-node {
+            background: #2d4a6e;
+            color: white;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .arch-arrow {
+            font-size: 1.2rem;
+            color: #74b9ff;
+        }
+
+        .architecture p {
+            color: #cbd5e1;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a2a3e;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .nav-link { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+            .section-header h2 { font-size: 1.1rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        /* Search */
+        .search-box {
+            max-width: 400px;
+            margin: 1rem auto 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .highlight {
+            background: #f7b731;
+            color: #1a202c;
+            border-radius: 4px;
+            padding: 0 2px;
+        }
+
+        h3 {
+            color: #1e3a5f;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 i {
+            color: #2d4a6e;
+        }
+
+        p {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-cogs"></i> Sistema CAM/ERP</span>
+        <h1>Live Job Reports</h1>
+        <p>Documentação Técnica Completa - Arquitetura, Código e Funcionalidades</p>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar na documentação...">
+        </div>
+    </div>
+</div>
+
+<div class="nav-container">
+    <div class="nav-links">
+        <a href="#" class="nav-link" data-section="visao"><i class="fas fa-eye"></i> Visão Geral</a>
+        <a href="#" class="nav-link" data-section="arquitetura"><i class="fas fa-project-diagram"></i> Arquitetura</a>
+        <a href="#" class="nav-link" data-section="codigo"><i class="fas fa-code"></i> Código Fonte</a>
+        <a href="#" class="nav-link" data-section="banco"><i class="fas fa-database"></i> Banco de Dados</a>
+        <a href="#" class="nav-link" data-section="plugin"><i class="fas fa-puzzle-piece"></i> Plugin</a>
+        <a href="#" class="nav-link" data-section="config"><i class="fas fa-sliders-h"></i> Configuração</a>
+    </div>
+</div>
+
+<div class="container" id="mainContainer">
+    <!-- Seção 1: Visão Geral -->
+    <div class="section" data-section="visao" data-title="visão geral sistema">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-info-circle"></i> Visão Geral do Sistema</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <p><strong>Live Job Reports</strong> é um sistema web desenvolvido em <strong>ASP.NET WebForms (C#)</strong> para gerenciamento e visualização de relatórios de usinagem, integrado ao banco de dados <strong>ToolStore (SQL Server)</strong> do Edgecam.</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-rocket"></i> Propósito</h4>
+                    <p>Fornecer uma interface web para visualização de Jobs (operações de usinagem), ferramentas (tools) e materiais, com relatórios dinâmicos e customizáveis.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-chart-line"></i> Principais Funcionalidades</h4>
+                    <ul>
+                        <li>✓ Relatórios de Jobs (All Jobs, By Customer, By Family, By Status)</li>
+                        <li>✓ Relatórios de Ferramentas com filtros por categoria</li>
+                        <li>✓ Relatórios de Materiais</li>
+                        <li>✓ Visualização de imagens de Jobs</li>
+                        <li>✓ Ordenação dinâmica e pesquisa textual</li>
+                        <li>✓ Exportação para PDF/Excel via ReportViewer</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-tag"></i> Tecnologias</h4>
+                    <span class="tag">ASP.NET 4.5</span>
+                    <span class="tag">C#</span>
+                    <span class="tag">SQL Server</span>
+                    <span class="tag">Microsoft ReportViewer</span>
+                    <span class="tag">jQuery</span>
+                    <span class="tag">Bootstrap/FlatUI</span>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-folder-tree"></i> Estrutura de Diretórios</h3>
+            <div class="directory-tree">
+                <i class="fas fa-folder-open folder"></i> <span class="folder">/ (Raiz do Site)</span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-file-code file"></i> <span class="file">About.aspx</span> / <span class="file">About.aspx.cs</span> <span class="comment"># Sobre e versão</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-file-code file"></i> <span class="file">Default.aspx</span> / <span class="file">Default.aspx.cs</span> <span class="comment"># Redirecionamento</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-file-code file"></i> <span class="file">Modern.master</span> / <span class="file">Modern.master.cs</span> <span class="comment"># Master Page</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-file-code file"></i> <span class="file">RunningValues.aspx</span> / <span class="file">.cs</span> <span class="comment"># Configurações atuais</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-cog file"></i> <span class="file">Web.config</span> <span class="comment"># Configurações do site</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">App_Code/</span></span><br>
+                <span style="margin-left: 40px;"><i class="fas fa-file-code file"></i> <span class="file">ExtensionMethods.cs, Sequence.cs, SimulatorHelper.cs, Util.cs</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">App_Code/Datasets/</span> <span class="comment"># XSDs (Typed DataSets)</span></span><br>
+                <span style="margin-left: 40px;"><i class="fas fa-file-code file"></i> <span class="file">dsGeneral.xsd, dsJobReports.xsd, dsMaterialReports.xsd, dsToolReport.xsd</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">Reports/</span> <span class="comment"># Relatórios e páginas</span></span><br>
+                <span style="margin-left: 40px;"><i class="fas fa-folder folder"></i> <span class="folder">Pages/</span></span><br>
+                <span style="margin-left: 60px;"><i class="fas fa-file-code file"></i> <span class="file">JobReports.aspx / .cs, MaterialReports.aspx / .cs, ToolReports.aspx / .cs, ImageViewer.aspx / .cs</span></span><br>
+                <span style="margin-left: 40px;"><i class="fas fa-file-alt file"></i> <span class="file">*.rdlc</span> <span class="comment"># Arquivos de relatório</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">Images/</span> <span class="comment"># Ícones e ferramentas</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">Plugin/</span> <span class="comment"># Plugins (FlatUI, ZeroClipboard)</span></span><br>
+                <span style="margin-left: 20px;"><i class="fas fa-folder folder"></i> <span class="folder">js/</span> <span class="comment"># Scripts client-side</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 2: Arquitetura -->
+    <div class="section" data-section="arquitetura" data-title="arquitetura fluxo dados">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-project-diagram"></i> Arquitetura e Fluxo de Dados</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <div class="architecture">
+                <div class="arch-flow">
+                    <div class="arch-node"><i class="fas fa-database"></i> SQL Server (ToolStore)</div>
+                    <span class="arch-arrow">→</span>
+                    <div class="arch-node"><i class="fas fa-table"></i> TableAdapters (Typed DataSets)</div>
+                    <span class="arch-arrow">→</span>
+                    <div class="arch-node"><i class="fas fa-file-alt"></i> DataTables</div>
+                    <span class="arch-arrow">→</span>
+                    <div class="arch-node"><i class="fas fa-chart-bar"></i> ReportViewer (RDLC)</div>
+                </div>
+                <p>O sistema utiliza <strong>Typed DataSets</strong> (gerados via XSD) para acesso a dados, com TableAdapters conectados via connection string definida no Web.config.</p>
+            </div>
+
+            <h3><i class="fas fa-cogs"></i> Componentes Principais</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-globe"></i> Frontend</h4>
+                    <p>Master Page <code style="background:#e2e8f0;padding:2px 6px;border-radius:6px;">Modern.master</code> com layout responsivo (FlatUI). Scripts em jQuery gerenciam interações, tooltips e cópia para clipboard.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-calculator"></i> Lógica de Negócio</h4>
+                    <p><code style="background:#e2e8f0;padding:2px 6px;border-radius:6px;">JobReports.aspx.cs</code> gerencia filtros (Customer, Family, Status), ordenação dinâmica e geração dinâmica de relatórios RDLC.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-chart-pie"></i> Relatórios</h4>
+                    <p>Microsoft ReportViewer (RDLC) com suporte a imagens externas, hyperlinks e parâmetros customizados (Culture, ImageFolder, etc).</p>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-code-branch"></i> Fluxo de Carregamento de um Job</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span><i class="fas fa-code-branch"></i> Processo de Renderização</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>1. Usuário acessa JobReports.aspx?JobId=123
+2. Page_Load detecta QueryString["JobId"]
+3. LoadSingleJobReport(JobId) é chamado
+4. TableAdapter busca dados do Job, Tools, Instructions e Images
+5. Gera dinamicamente arquivo RDLC (SKA_TORNEAMENTO ou SKA_FRESAMENTO)
+6. Configura ReportViewer com parâmetros e DataSources
+7. Renderiza o relatório na página</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 3: Código Fonte Destacado -->
+    <div class="section" data-section="codigo" data-title="código fonte c# aspx">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-code"></i> Trechos de Código Relevantes</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <h3>1. Connection String (Web.config)</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span><i class="fas fa-database"></i> Web.config - ConnectionStrings</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>&lt;connectionStrings&gt;
+    &lt;add name="EC" connectionString="Integrated Security=SSPI;server=DESKTOP-L3SIOEL\ECSQLEXPRESS;database=ECSKAREPORTS25"
+        providerName="System.Data.SqlClient" /&gt;
+&lt;/connectionStrings&gt;</code></pre>
+            </div>
+
+            <h3>2. Método GetConnectionString() - Util.cs</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span><i class="fas fa-code"></i> Util.cs - GetConnectionString</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>public static string GetConnectionString()
+{
+    string strConnectionString = ConfigurationManager.ConnectionStrings["EC"].ConnectionString;
+    return strConnectionString;
+}</code></pre>
+            </div>
+
+            <h3>3. Carregamento de Relatório de Job Único (JobReports.aspx.cs)</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span><i class="fas fa-code"></i> LoadSingleJobReport - Seleção de Relatório Customizado</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>// SKA Custom: seleção entre TORNEAMENTO e FRESAMENTO
+if (ddlAplicacao.SelectedIndex == 0)
+    ReportToUse = "SKA_TORNEAMENTO";
+else
+    ReportToUse = "SKA_FRESAMENTO";
+
+// Geração dinâmica do RDLC
+JobReports.Util.JobInstructionsColumns.CreateNewRDLReportForSingleJobReport(
+    MapPath(@"~/Reports\" + ReportToUse + ".rdlc"),
+    MapPath(@"~/Reports\" + ReportToUse + ".rdlc"),
+    ref dtInstructions,
+    ConfigurationManager.AppSettings["CustomColumn_JobInstructions"].Split(','),
+    ColumnBeingSortedJI,
+    AscendingSortedJI
+);</code></pre>
+            </div>
+
+            <h3>4. Consulta SQL Customizada (CONSULTA_dsJobReports.txt)</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span><i class="fas fa-database"></i> JOIN entre TS_JOB, TS_JOB_INSTRUCTION, TS_MOUNTING, TS_TOOL</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>-- Extração de JSON com dbo.GETJSONVALUE
+SELECT 
+    dbo.GETJSONVALUE(INST.JBI_NOTES,'offsetglobal') as OFFSET,
+    dbo.GETJSONVALUE(INST.JBI_NOTES,'offsetz') as OFFSETZ,
+    dbo.GETJSONVALUE(INST.JBI_NOTES,'compensation') as COMPENSATION
+FROM TS_JOB 
+INNER JOIN (SELECT ... FROM TS_JOB_INSTRUCTION) as INST
+    ON INST.JBI_JOB_DESC = TS_JOB.JOB_JOB_DESCRIPTION
+INNER JOIN TS_MOUNTING ON TS_JOB.JOB_JOB_DESCRIPTION = TS_MOUNTING.MNT_JOB_DESC
+INNER JOIN TS_TOOL ON TS_MOUNTING.MNT_TOOL_ID = TS_TOOL.TL_TOOL_ID
+    AND TS_MOUNTING.MNT_COMMENT = INST.Tool</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 4: Banco de Dados -->
+    <div class="section" data-section="banco" data-title="banco dados tabelas sql">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-database"></i> Estrutura do Banco de Dados</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-table"></i> Tabelas Principais</h4>
+                    <ul>
+                        <li><code>TS_JOB</code> - Jobs de usinagem</li>
+                        <li><code>TS_TOOL</code> - Ferramentas (Mill, Turn, Hole, Probe)</li>
+                        <li><code>TS_MOUNTING</code> - Montagem ferramenta-job</li>
+                        <li><code>TS_JOB_INSTRUCTION</code> - Instruções de usinagem</li>
+                        <li><code>TS_JOB_IMAGES</code> - Imagens associadas</li>
+                        <li><code>TS_MATERIAL</code> - Materiais</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-cogs"></i> Funções SQL Customizadas</h4>
+                    <ul>
+                        <li><code>GETJSONVALUE</code> - Extrai valores de campos JSON</li>
+                        <li><code>Splitvarchar</code> - Divide strings por delimitador</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-chart-simple"></i> Views</h4>
+                    <ul>
+                        <li><code>TS_TOOL_RBM_VIEW</code> - Ferramentas com categorias</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-code"></i> Função GETJSONVALUE</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span>SQL - Extração de valores JSON</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>CREATE FUNCTION [dbo].[GETJSONVALUE] (@myJSON Varchar(Max), @Tag as varchar(Max)) 
+RETURNS Varchar(Max)     
+BEGIN 
+    SELECT @Returno = REPLACE(REPLACE(REPLACE(REPLACE(DATA, '}', ''),'{',''), '"' + @Tag + '":', ''), '"', '')
+    FROM (
+        SELECT split.a.value('.', 'NVARCHAR(MAX)') DATA
+        FROM (SELECT CAST('<A>'+ REPLACE(REPLACE(REPLACE(@myJSON, '}', ','),'{',','),',', '</A><A>')+'</A>' AS XML) AS String) A
+        CROSS APPLY String.nodes('/A') AS split(a)
+    ) AA
+    WHERE AA.DATA LIKE '%' + @Tag + '%';
+    RETURN @Returno; 
+END</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 5: Plugin Edgecam -->
+    <div class="section" data-section="plugin" data-title="plugin edgecam informações usinagem">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-puzzle-piece"></i> Plugin Edgecam - EC_ToolPathExtraInfosPlugin</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <p>O plugin <strong>EC_ToolPathExtraInfosPlugin</strong> é responsável por enriquecer as operações de usinagem com metadados adicionais (offset, compensação, profundidade, stepover).</p>
+            
+            <h3><i class="fas fa-file-alt"></i> Arquivo de Configuração: EC_ToolPathExtraInfosPlugin_MODIFIERS.txt</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span>Mapeamento de Operações → Modificadores</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>verb,pmacro,nome,offsetglobal,offsetz,offsetxy,compensation,cutincrement,depth,stepovervalue,stepoverunit
+22,115,face mill,,,,,10,9,16,percent
+22,110,profiling,12,34,35,21,10,9,178,mm
+48,114,roughing,12,34,35,21,10,9,16,percent
+22,114,Flat Land Finishing,240,,,,,9,16,percent
+26,146,Rough Turn,12,30,31,21,10,,,
+26,8,Thread Turning,,,,,10,9,,</code></pre>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-microchip"></i> Colunas do Modifier</h4>
+                    <ul>
+                        <li><strong>verb</strong> - Tipo de operação (22=Milling, 26=Turning)</li>
+                        <li><strong>pmacro</strong> - ID da macro/post</li>
+                        <li><strong>nome</strong> - Nome da operação</li>
+                        <li><strong>offsetglobal</strong> - ID do offset global</li>
+                        <li><strong>compensation</strong> - ID da compensação</li>
+                        <li><strong>stepovervalue/stepoverunit</strong> - Passada lateral</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-flask"></i> Operações Suportadas</h4>
+                    <ul>
+                        <li>Milling: face mill, profiling, roughing, finishing</li>
+                        <li>Turning: straight turn, rough turn, finish turning</li>
+                        <li>Hole: drilling, gun drilling, thread mill</li>
+                        <li>Special: engraving, text mill, flow surface</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 6: Configuração e Deploy -->
+    <div class="section" data-section="config" data-title="configuração web.config deployment">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2><i class="fas fa-sliders-h"></i> Configuração e Deploy</h2>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="section-content">
+            <h3><i class="fas fa-cog"></i> Principais Chaves do Web.config</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span>appSettings - Configurações do Sistema</span>
+                    <button onclick="copyCode(this)"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <pre><code>&lt;appSettings&gt;
+    &lt;add key="PathDefinitionFile" value="C:\...\default.lrDef" /&gt;
+    &lt;add key="Name" value="Padrão SKA" /&gt;
+    &lt;add key="LocalSiteAddress" value="http://DESKTOP-L3SIOEL:55839" /&gt;
+    &lt;add key="DatabaseServer" value="DESKTOP-L3SIOEL" /&gt;
+    &lt;add key="DatabaseInstanceName" value="ECSQLEXPRESS" /&gt;
+    &lt;add key="DatabaseName" value="ECSKAREPORTS25" /&gt;
+    &lt;add key="ToolstoreDataLocation" value="c:\users\guadalupe\documents\hexagon\edgecam\2025.1\cam\tstore\" /&gt;
+    &lt;add key="ProductName" value="EDGECAM" /&gt;
+    &lt;add key="ToolStoreEmbedJobImages" value="True" /&gt;
+&lt;/appSettings&gt;</code></pre>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-check-circle"></i> Pré-requisitos</h4>
+                    <ul>
+                        <li>IIS 7+ com ASP.NET 4.5</li>
+                        <li>SQL Server (ToolStore database)</li>
+                        <li>Microsoft ReportViewer 11.0 Redistributable</li>
+                        <li>Permissões de leitura nas pastas de imagens e arquivos CAM</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Troubleshooting</h4>
+                    <ul>
+                        <li>Verificar connection string no Web.config</li>
+                        <li>Validar função <code>Splitvarchar</code> no banco (criada automaticamente)</li>
+                        <li>Checar permissões da pasta <code>~\Images\Temp\</code></li>
+                        <li>Habilitar sessionState InProc no Web.config</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p><i class="fas fa-code-branch"></i> </p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Baseado no código-fonte da solução Edgecam/Hexagon</p>
+</div>
+
+<script>
+    // Toggle sections
+    function toggleSection(header) {
+        const section = header.closest('.section');
+        section.classList.toggle('collapsed');
+    }
+
+    // Copy code to clipboard
+    function copyCode(btn) {
+        const pre = btn.closest('.code-block').querySelector('pre');
+        const code = pre.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        });
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    let searchTerm = '';
+
+    function highlightText(node, term) {
+        if (!term) return;
+        if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.textContent;
+            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            if (regex.test(text)) {
+                const span = document.createElement('span');
+                span.innerHTML = text.replace(regex, '<mark class="highlight">$1</mark>');
+                node.parentNode.replaceChild(span, node);
+            }
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(node.tagName)) {
+            node.childNodes.forEach(child => highlightText(child, term));
+        }
+    }
+
+    function clearHighlights(container) {
+        const marks = container.querySelectorAll('mark.highlight');
+        marks.forEach(mark => {
+            const parent = mark.parentNode;
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+        });
+    }
+
+    function performSearch(term) {
+        const container = document.getElementById('mainContainer');
+        clearHighlights(container);
+        if (!term.trim()) return;
+        highlightText(container, term.trim());
+        
+        // Expand all sections that contain matches
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            const hasMatch = section.querySelector('mark.highlight');
+            if (hasMatch) {
+                section.classList.remove('collapsed');
+            }
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        performSearch(e.target.value);
+    });
+
+    // Navigation
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sectionName = link.dataset.section;
+            const targetSection = document.querySelector(`.section[data-section="${sectionName}"]`);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                targetSection.classList.remove('collapsed');
+            }
+        });
+    });
+
+    // Initialize - expand first section
+    document.querySelectorAll('.section').forEach((section, idx) => {
+        if (idx !== 0) section.classList.add('collapsed');
+    });
+</script>
+</body>
+</html>
+```
